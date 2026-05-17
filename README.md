@@ -54,7 +54,26 @@ Windows (PowerShell):
 .\build\target_exec.exe status
 ```
 
+## Тестирование
+
+В проект подключён Catch2. Unit-тесты и сценарные мини-программы собираются в отдельную директорию `build/tests`.
+
+Сборка и запуск:
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Основные артефакты:
+
+- `build/tests/vcs_lite_tests` — unit-тесты для классов `CLI`, `Repository`, `Commit`, `Snapshot`, `StorageManager`, `FileStatus`.
+- `build/tests/scenario_init_commit_log` — сценарий инициализации репозитория, нескольких коммитов и просмотра истории.
+- `build/tests/scenario_status_workflow` — сценарий проверки статусов `modified`, `deleted`, `untracked`.
+- `build/tests/scenario_checkout_restore` — сценарий восстановления файлов через `checkout`.
+
 ## Использованные сторонние библиотеки
 
-Сторонние библиотеки не используются.
-Применяются только стандартные библиотеки C++17 (`<filesystem>`, `<chrono>`, `<fstream>`, и т.д.).
+Для тестирования используется Catch2.
+Основная функциональность приложения по-прежнему использует только стандартные библиотеки C++17 (`<filesystem>`, `<chrono>`, `<fstream>`, и т.д.).

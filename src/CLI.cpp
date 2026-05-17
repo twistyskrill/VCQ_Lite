@@ -135,13 +135,13 @@ CLI::Command CLI::parseArguments(const std::vector<std::string>& args) const {
 
 std::string CLI::helpText() {
     return
-        "VCS Lite - lightweight local version control\\n"
-        "\\n"
-        "Usage:\\n"
-        "  vcs-lite init [path]\\n"
-        "  vcs-lite commit -m \"message\"\\n"
-        "  vcs-lite log\\n"
-        "  vcs-lite checkout <commit-hash>\\n"
-        "  vcs-lite status\\n"
-        "  vcs-lite help\\n";
+        "VCS Lite - lightweight local version control\n"
+        "\n"
+        "Usage:\n"
+        "  vcs-lite init [path]\n"
+        "  vcs-lite commit -m \"message\"\n"
+        "  vcs-lite log\n"
+        "  vcs-lite checkout <commit-hash>\n"
+        "  vcs-lite status\n"
+        "  vcs-lite help\n";
 }
